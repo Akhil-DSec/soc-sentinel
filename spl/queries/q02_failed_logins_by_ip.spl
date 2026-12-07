@@ -1,0 +1,8 @@
+# Failed logins by source IP
+# Purpose: Count failed logins per source IP; a single IP with many failures suggests a brute-force source.
+# Index: sec_soc | Run in: Splunk Search & Reporting
+# Data: synthetic lab events only (see docs/SPLUNK_SETUP.md)
+#
+index=sec_soc sourcetype=soc:auth action=login status=failure
+| stats count AS failures by src_ip
+| sort - failures

@@ -1,0 +1,7 @@
+# Privilege escalation events
+# Purpose: sudo and admin-group changes (rule R09); every hit needs a ticket or a change record.
+# Index: sec_soc | Run in: Splunk Search & Reporting
+# Data: synthetic lab events only (see docs/SPLUNK_SETUP.md)
+#
+index=sec_soc sourcetype=soc:endpoint (action="sudo su" OR action="usermod -aG admin")
+| table _time, host, user, action, process

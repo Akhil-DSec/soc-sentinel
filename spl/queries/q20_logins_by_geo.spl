@@ -1,0 +1,8 @@
+# Logins by geography
+# Purpose: Successful logins grouped by geo; an unexpected country is an immediate triage item.
+# Index: sec_soc | Run in: Splunk Search & Reporting
+# Data: synthetic lab events only (see docs/SPLUNK_SETUP.md)
+#
+index=sec_soc sourcetype=soc:auth action=login status=success
+| stats count AS logins by geo
+| sort - logins

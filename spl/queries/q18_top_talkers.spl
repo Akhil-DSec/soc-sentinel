@@ -1,0 +1,8 @@
+# Top talkers by bytes
+# Purpose: Hosts moving the most bytes; exfiltration hosts appear here first.
+# Index: sec_soc | Run in: Splunk Search & Reporting
+# Data: synthetic lab events only (see docs/SPLUNK_SETUP.md)
+#
+index=sec_soc sourcetype=soc:firewall
+| stats sum(bytes_out) AS total_bytes by src_ip
+| sort - total_bytes

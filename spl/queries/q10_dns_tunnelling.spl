@@ -1,0 +1,9 @@
+# DNS tunnelling indicators
+# Purpose: Unusually long DNS labels (rule R08); long labels can hide exfiltrated data.
+# Index: sec_soc | Run in: Splunk Search & Reporting
+# Data: synthetic lab events only (see docs/SPLUNK_SETUP.md)
+#
+index=sec_soc sourcetype=soc:dns
+| eval label_len=len(mvindex(split(details, "."), 0))
+| where label_len >= 40
+| table _time, host, user, src_ip, details, label_len

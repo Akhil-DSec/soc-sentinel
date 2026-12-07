@@ -1,0 +1,7 @@
+# Known-bad file hash executions
+# Purpose: Endpoint processes whose hash is on the lab blocklist (rule R12).
+# Index: sec_soc | Run in: Splunk Search & Reporting
+# Data: synthetic lab events only (see docs/SPLUNK_SETUP.md)
+#
+index=sec_soc sourcetype=soc:endpoint file_hash=*
+| table _time, host, user, process, file_hash

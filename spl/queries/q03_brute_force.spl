@@ -1,0 +1,10 @@
+# Brute-force detection (10+ failures / 10 min)
+# Purpose: Sliding-window brute-force check matching rule R02: 10+ failed logins from one IP in 10 minutes.
+# Index: sec_soc | Run in: Splunk Search & Reporting
+# Data: synthetic lab events only (see docs/SPLUNK_SETUP.md)
+#
+index=sec_soc sourcetype=soc:auth action=login status=failure
+| bin _time span=10m
+| stats count AS failures by _time, src_ip, user
+| where failures >= 10
+| sort - failures

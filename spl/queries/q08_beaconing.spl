@@ -1,0 +1,10 @@
+# Beaconing / C2 heartbeat
+# Purpose: Regular-interval outbound connections to one external IP (rule R06); look for a steady cadence.
+# Index: sec_soc | Run in: Splunk Search & Reporting
+# Data: synthetic lab events only (see docs/SPLUNK_SETUP.md)
+#
+index=sec_soc sourcetype=soc:firewall action=allow
+| bin _time span=5m
+| stats count AS conns by _time, src_ip, dst_ip
+| where conns >= 6
+| sort - conns

@@ -1,0 +1,30 @@
+<dashboard version="1.1">
+  <label>SOC Sentinel — Security Operations Dashboard</label>
+  <description>Synthetic lab data, index sec_soc. 9 panels covering authentication, network, endpoint and alert trends.</description>
+  <row>
+    <panel><title>Failed logins (last 24h)</title>
+      <single><search><query>index=sec_soc sourcetype=soc:auth action=login status=failure | stats count</query><earliest>-24h</earliest><latest>now</latest></search></single></panel>
+    <panel><title>Successful logins (last 24h)</title>
+      <single><search><query>index=sec_soc sourcetype=soc:auth action=login status=success | stats count</query><earliest>-24h</earliest><latest>now</latest></search></single></panel>
+    <panel><title>Distinct source IPs</title>
+      <single><search><query>index=sec_soc | stats dc(src_ip)</query><earliest>-24h</earliest><latest>now</latest></search></single></panel>
+  </row>
+  <row>
+    <panel><title>Failed vs successful logins over time</title>
+      <chart><search><query>index=sec_soc sourcetype=soc:auth action=login | timechart span=10m count by status</query><earliest>-24h</earliest><latest>now</latest></search><option name="charting.chart">column</option></chart></panel>
+    <panel><title>Top failed-login source IPs</title>
+      <table><search><query>index=sec_soc sourcetype=soc:auth action=login status=failure | stats count AS failures by src_ip | sort - failures | head 10</query><earliest>-24h</earliest><latest>now</latest></search></table></panel>
+  </row>
+  <row>
+    <panel><title>Events by sourcetype</title>
+      <chart><search><query>index=sec_soc | stats count by sourcetype</query><earliest>-24h</earliest><latest>now</latest></search><option name="charting.chart">pie</option></chart></panel>
+    <panel><title>Outbound bytes by destination</title>
+      <table><search><query>index=sec_soc sourcetype=soc:firewall action=allow | stats sum(bytes_out) AS total_bytes by dst_ip | sort - total_bytes | head 10</query><earliest>-24h</earliest><latest>now</latest></search></table></panel>
+  </row>
+  <row>
+    <panel><title>DNS query volume by host</title>
+      <chart><search><query>index=sec_soc sourcetype=soc:dns | stats count AS queries by host | sort - queries</query><earliest>-24h</earliest><latest>now</latest></search><option name="charting.chart">bar</option></chart></panel>
+    <panel><title>Logins by geography</title>
+      <table><search><query>index=sec_soc sourcetype=soc:auth action=login status=success | stats count AS logins by geo | sort - logins</query><earliest>-24h</earliest><latest>now</latest></search></table></panel>
+  </row>
+</dashboard>

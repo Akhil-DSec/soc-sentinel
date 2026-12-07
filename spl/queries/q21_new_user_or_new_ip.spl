@@ -1,0 +1,8 @@
+# First-seen user/IP combinations
+# Purpose: Login from a user/IP pair never seen before; useful for new-device and account-takeover checks.
+# Index: sec_soc | Run in: Splunk Search & Reporting
+# Data: synthetic lab events only (see docs/SPLUNK_SETUP.md)
+#
+index=sec_soc sourcetype=soc:auth action=login status=success
+| stats earliest(_time) AS first_seen by user, src_ip
+| sort first_seen

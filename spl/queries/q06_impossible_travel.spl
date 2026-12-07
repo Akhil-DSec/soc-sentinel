@@ -1,0 +1,9 @@
+# Impossible travel
+# Purpose: Two successful logins for one user from different locations within 60 minutes (rule R05).
+# Index: sec_soc | Run in: Splunk Search & Reporting
+# Data: synthetic lab events only (see docs/SPLUNK_SETUP.md)
+#
+index=sec_soc sourcetype=soc:auth action=login status=success
+| streamstats current=f window=1 values(geo) AS prev_geo, values(_time) AS prev_time by user
+| where geo != prev_geo AND (_time - prev_time) < 3600
+| table _time, user, prev_geo, geo, src_ip

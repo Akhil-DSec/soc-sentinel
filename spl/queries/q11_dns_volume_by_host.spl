@@ -1,0 +1,8 @@
+# DNS query volume by host
+# Purpose: Hosts with abnormal DNS volume; compare against the normal baseline per host.
+# Index: sec_soc | Run in: Splunk Search & Reporting
+# Data: synthetic lab events only (see docs/SPLUNK_SETUP.md)
+#
+index=sec_soc sourcetype=soc:dns
+| stats count AS queries by host
+| sort - queries

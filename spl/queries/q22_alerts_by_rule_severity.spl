@@ -1,0 +1,8 @@
+# Alert summary by rule and severity
+# Purpose: Summary of the alerts the SOC Sentinel detection engine produced, grouped by rule and severity.
+# Index: sec_soc | Run in: Splunk Search & Reporting
+# Data: synthetic lab events only (see docs/SPLUNK_SETUP.md)
+#
+index=sec_soc sourcetype=soc:auth
+| eval rule=case(match(details, "Failed password"), "R01/R02 brute force", true(), "other")
+| stats count by rule

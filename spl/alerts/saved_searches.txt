@@ -1,0 +1,34 @@
+# SOC Sentinel — Saved-search alerts (create in Splunk: Settings > Searches, reports, and alerts)
+# All alerts run against index=sec_soc on synthetic lab data.
+# Severity, trigger condition and the matching SOC Sentinel rule are noted for each.
+
+## 1. Brute-Force Attack (Critical) — matches rule R02
+# Search: index=sec_soc sourcetype=soc:auth action=login status=failure
+#        | bin _time span=10m | stats count AS failures by _time, src_ip | where failures >= 10
+# Schedule: every 5 minutes, over the last 10 minutes
+# Trigger: number of results > 0
+# Action: email the SOC on-call / create a notable event
+
+## 2. Known Suspicious IP (High) — matches rule R03
+# Search: index=sec_soc (src_ip=203.0.113.45 OR dst_ip=203.0.113.45
+#        OR src_ip=198.51.100.23 OR dst_ip=198.51.100.23)
+# Schedule: every 5 minutes, over the last 15 minutes
+# Trigger: number of results > 0
+
+## 3. Data Exfiltration (Critical) — matches rule R11
+# Search: index=sec_soc sourcetype=soc:firewall action=allow
+#        | where bytes_out > 50000000
+# Schedule: every 5 minutes, over the last 15 minutes
+# Trigger: number of results > 0
+
+## 4. Privilege Escalation (High) — matches rule R09
+# Search: index=sec_soc sourcetype=soc:endpoint
+#        (action="sudo su" OR action="usermod -aG admin")
+# Schedule: every 15 minutes, over the last 15 minutes
+# Trigger: number of results > 0
+
+## 5. Odd-Hour Login (Medium) — matches rule R04
+# Search: index=sec_soc sourcetype=soc:auth action=login status=success
+#        | eval hour=strftime(_time, "%H") | where hour >= 0 AND hour < 5
+# Schedule: every 30 minutes, over the last 30 minutes
+# Trigger: number of results > 0

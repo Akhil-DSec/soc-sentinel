@@ -1,0 +1,11 @@
+# Successful login after brute force
+# Purpose: A success from an IP that just failed many times is the highest-priority triage signal.
+# Index: sec_soc | Run in: Splunk Search & Reporting
+# Data: synthetic lab events only (see docs/SPLUNK_SETUP.md)
+#
+index=sec_soc sourcetype=soc:auth action=login status=failure
+| bin _time span=10m
+| stats count AS failures by _time, src_ip
+| where failures >= 10
+| join src_ip [search index=sec_soc sourcetype=soc:auth action=login status=success | fields src_ip, user, _time]
+| table _time, src_ip, user, failures

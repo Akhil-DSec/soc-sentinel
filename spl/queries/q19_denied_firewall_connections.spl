@@ -1,0 +1,8 @@
+# Denied firewall connections
+# Purpose: Denied connections by source and port; scan attempts show up as denied bursts.
+# Index: sec_soc | Run in: Splunk Search & Reporting
+# Data: synthetic lab events only (see docs/SPLUNK_SETUP.md)
+#
+index=sec_soc sourcetype=soc:firewall action=deny
+| stats count AS denied by src_ip, dst_port
+| sort - denied

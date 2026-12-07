@@ -1,0 +1,7 @@
+# Traffic involving known suspicious IPs
+# Purpose: All events touching the lab blocklist (203.0.113.45, 198.51.100.23, 192.0.2.99).
+# Index: sec_soc | Run in: Splunk Search & Reporting
+# Data: synthetic lab events only (see docs/SPLUNK_SETUP.md)
+#
+index=sec_soc (src_ip=203.0.113.45 OR dst_ip=203.0.113.45 OR src_ip=198.51.100.23 OR dst_ip=198.51.100.23 OR src_ip=192.0.2.99 OR dst_ip=192.0.2.99)
+| table _time, sourcetype, host, user, src_ip, dst_ip, action, status

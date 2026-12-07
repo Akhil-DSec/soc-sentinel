@@ -1,0 +1,8 @@
+# Failed logins by user
+# Purpose: Count failed logins per user; the top users are the first brute-force check.
+# Index: sec_soc | Run in: Splunk Search & Reporting
+# Data: synthetic lab events only (see docs/SPLUNK_SETUP.md)
+#
+index=sec_soc sourcetype=soc:auth action=login status=failure
+| stats count AS failures by user
+| sort - failures

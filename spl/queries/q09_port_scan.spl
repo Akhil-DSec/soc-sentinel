@@ -1,0 +1,10 @@
+# Port scan detection
+# Purpose: Many distinct destination ports from one source in 5 minutes (rule R07).
+# Index: sec_soc | Run in: Splunk Search & Reporting
+# Data: synthetic lab events only (see docs/SPLUNK_SETUP.md)
+#
+index=sec_soc sourcetype=soc:firewall
+| bin _time span=5m
+| stats dc(dst_port) AS distinct_ports by _time, src_ip
+| where distinct_ports >= 20
+| sort - distinct_ports

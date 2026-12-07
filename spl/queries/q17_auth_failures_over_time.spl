@@ -1,0 +1,7 @@
+# Authentication failures over time
+# Purpose: Timechart of failed vs successful logins; spikes mark attack windows.
+# Index: sec_soc | Run in: Splunk Search & Reporting
+# Data: synthetic lab events only (see docs/SPLUNK_SETUP.md)
+#
+index=sec_soc sourcetype=soc:auth action=login
+| timechart span=10m count by status

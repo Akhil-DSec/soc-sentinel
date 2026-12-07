@@ -1,0 +1,8 @@
+# Outbound bytes by destination
+# Purpose: Total outbound bytes per external destination; a new top destination is worth investigating.
+# Index: sec_soc | Run in: Splunk Search & Reporting
+# Data: synthetic lab events only (see docs/SPLUNK_SETUP.md)
+#
+index=sec_soc sourcetype=soc:firewall action=allow
+| stats sum(bytes_out) AS total_bytes by dst_ip
+| sort - total_bytes

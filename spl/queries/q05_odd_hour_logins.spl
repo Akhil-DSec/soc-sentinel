@@ -1,0 +1,9 @@
+# Odd-hour successful logins
+# Purpose: Successful logins between 00:00 and 05:00 (rule R04); compare against the on-call roster.
+# Index: sec_soc | Run in: Splunk Search & Reporting
+# Data: synthetic lab events only (see docs/SPLUNK_SETUP.md)
+#
+index=sec_soc sourcetype=soc:auth action=login status=success
+| eval hour=strftime(_time, "%H")
+| where hour >= 0 AND hour < 5
+| table _time, user, src_ip, host, geo

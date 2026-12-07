@@ -1,0 +1,9 @@
+# Lateral movement (SMB/RDP)
+# Purpose: One host connecting to 4+ internal hosts via SMB/RDP (rule R10).
+# Index: sec_soc | Run in: Splunk Search & Reporting
+# Data: synthetic lab events only (see docs/SPLUNK_SETUP.md)
+#
+index=sec_soc sourcetype=soc:endpoint (action=smb_connect OR action=rdp_connect)
+| stats dc(dst_ip) AS targets by host, user
+| where targets >= 4
+| sort - targets

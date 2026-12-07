@@ -1,0 +1,9 @@
+# Large outbound transfers
+# Purpose: Flows over 50 MB to an external IP (rule R11); the top flows are the exfiltration check.
+# Index: sec_soc | Run in: Splunk Search & Reporting
+# Data: synthetic lab events only (see docs/SPLUNK_SETUP.md)
+#
+index=sec_soc sourcetype=soc:firewall action=allow
+| where bytes_out > 50000000
+| table _time, src_ip, dst_ip, bytes_out
+| sort - bytes_out
