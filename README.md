@@ -70,5 +70,5 @@ docs/                   architecture, install, technical, test results,
 
 ## License
 
-MIT — see `LICENSE`. Author: Akhil-Bade <badeakhil.k@gmail.com>.
+MIT — see `LICENSE`. Author: Akhil-Bade <badeakhil.k@gmail.com>. Contact: akhil.cyg@gmail.com.
 GitHub: https://github.com/Akhil-DSec/soc-sentinel
