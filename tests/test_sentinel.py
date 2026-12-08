@@ -203,7 +203,8 @@ def test_hec_status_shape():
 def test_cli_exit_codes(tmp_path):
     import subprocess
     root = Path(__file__).resolve().parent.parent
-    py = root / ".venv" / "bin" / "python"
+    # Use the interpreter running pytest (works in a venv, in CI, anywhere).
+    py = sys.executable
     for dataset, expected in [("normal", 0), ("mixed", 1), ("attack", 1)]:
         r = subprocess.run([str(py), "cli.py", "--dataset", dataset,
                             "--db", str(tmp_path / f"{dataset}.db")],
