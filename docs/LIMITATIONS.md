@@ -16,9 +16,10 @@
 - **Correlation is deliberately simple** (shared src_ip/user, 60-minute
   window). It does not do entity resolution, asset criticality weighting,
   or threat-intel enrichment.
-- **No Streamlit dashboard screenshot exists yet.** This environment is
-  headless. Run the app on a real machine and take a genuine screenshot;
-  do not fabricate one.
+- **Real Streamlit dashboard screenshots exist under
+  `docs/screenshots/`** (captured 2026-12-07 from the live app). No
+  Splunk dashboard screenshots exist yet — those need a live Splunk
+  instance; see `docs/SPLUNK_SETUP.md`.
 - **FastAPI is read-only by design.** Alert updates happen in the
   Streamlit console or directly in SQLite.
 - **scikit-learn is in requirements for future ML work** (e.g. IsolationForest
