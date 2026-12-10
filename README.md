@@ -120,5 +120,5 @@ DEVELOPMENT_LOG.md      build log (bugs found and fixed, verification)
 
 ## License
 
-MIT — see `LICENSE`. Author: Akhil-Bade <badeakhil.k@gmail.com>. Contact: akhil.cyg@gmail.com.
+MIT — see `LICENSE`. Author: Akhil Reddy Bade <badeakhil.k@gmail.com>. Contact: akhil.cyg@gmail.com.
 GitHub: https://github.com/Akhil-DSec/soc-sentinel
