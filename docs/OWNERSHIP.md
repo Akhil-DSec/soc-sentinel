@@ -1,6 +1,6 @@
 # Ownership
 
-SOC Sentinel was built by Akhil Reddy Bade as a portfolio project to
+SOC Sentinel was built by Akhil Reddy as a portfolio project to
 demonstrate SOC engineering skills: log ingestion, detection-rule
 development, MITRE ATT&CK mapping, alert triage, incident correlation,
 Splunk SPL, and HEC integration.
